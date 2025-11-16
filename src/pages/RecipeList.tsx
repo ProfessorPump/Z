@@ -1,17 +1,53 @@
 import { useState } from 'react';
-import { Heart, Clock, Users, ChevronDown } from 'lucide-react';
+import { Heart, Clock, Users, ChevronDown, Plus } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { sampleRecipes } from '@/data/recipes';
 import { useNavigate } from 'react-router-dom';
+import { toast } from '@/hooks/use-toast';
 
 const RecipeList = () => {
   const navigate = useNavigate();
   const [likedRecipes] = useState(sampleRecipes.filter(recipe => recipe.isLiked));
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('All Recipes');
+
+  const handleAddToShoppingList = (recipeTitle: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    toast({
+      title: "Choose Shopping List",
+      description: (
+        <div className="flex flex-col gap-2 mt-2">
+          <Button 
+            variant="outline" 
+            className="w-full justify-start"
+            onClick={() => {
+              toast({
+                title: "Added to Wocheneinkauf",
+                description: `Ingredients from "${recipeTitle}" have been added.`,
+              });
+            }}
+          >
+            Wocheneinkauf
+          </Button>
+          <Button 
+            variant="outline" 
+            className="w-full justify-start"
+            onClick={() => {
+              toast({
+                title: "Added to Party Einkauf",
+                description: `Ingredients from "${recipeTitle}" have been added.`,
+              });
+            }}
+          >
+            Party Einkauf
+          </Button>
+        </div>
+      ),
+    });
+  };
 
   const categories = [
     'All Recipes',
@@ -93,7 +129,18 @@ const RecipeList = () => {
                       className="w-24 h-24 object-cover"
                     />
                     <div className="flex-1 p-4">
-                      <h3 className="font-semibold text-foreground mb-2">{recipe.title}</h3>
+                      <div className="flex items-center justify-between mb-2">
+                        <h3 className="font-semibold text-foreground">{recipe.title}</h3>
+                        <Button 
+                          size="sm" 
+                          variant="outline"
+                          className="ml-2 h-7 text-xs"
+                          onClick={(e) => handleAddToShoppingList(recipe.title, e)}
+                        >
+                          <Plus className="h-3 w-3 mr-1" />
+                          add
+                        </Button>
+                      </div>
                       <div className="flex items-center gap-4 text-sm text-muted-foreground">
                         <div className="flex items-center gap-1">
                           <Clock size={14} />
@@ -127,7 +174,18 @@ const RecipeList = () => {
                     className="w-24 h-24 object-cover"
                   />
                   <div className="flex-1 p-4">
-                    <h3 className="font-semibold text-foreground mb-2">{recipe.title}</h3>
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className="font-semibold text-foreground">{recipe.title}</h3>
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        className="ml-2 h-7 text-xs"
+                        onClick={(e) => handleAddToShoppingList(recipe.title, e)}
+                      >
+                        <Plus className="h-3 w-3 mr-1" />
+                        add
+                      </Button>
+                    </div>
                     <div className="flex items-center gap-4 text-sm text-muted-foreground">
                       <div className="flex items-center gap-1">
                         <Clock size={14} />
